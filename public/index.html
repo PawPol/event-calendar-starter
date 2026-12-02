@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="classroom-track" content="calendar"><meta name="classroom-room-heading" content="Event focus for this room"><meta name="theme-color" content="#153d32"><title>Event Calendar · Discover events</title>
+<link rel="stylesheet" href="/classroom.css"><link rel="stylesheet" href="/track.css">
+<script type="module" src="/track.mjs"></script><script type="module" src="/student-feature.mjs"></script>
+</head><body>
+<header class="mast"><div class="mast-inner"><div class="app-name"><span class="app-mark" aria-hidden="true">EC</span>Event Calendar</div><span class="track-label">Startup studio</span></div></header>
+<div class="wrap">
+<div class="intro"><div><h1>Find your next event.</h1><p>Set your interests, discover upcoming events, and teach your calendar what fits.</p></div></div>
+<section id="classroom"></section>
+<main id="app" hidden>
+<p id="track-status" aria-live="polite" role="status"></p>
+<details class="profile section" id="profile-panel"><summary><span>Your interests &amp; availability</span><span class="summary-hint">Edit preferences</span></summary>
+<form id="profile-form"><div class="profile-grid">
+<label class="wide">About you <textarea id="profile-description" rows="2" maxlength="300" placeholder="I enjoy building robots and making music."></textarea></label>
+<label>Topics to favor <input id="interests" maxlength="150" placeholder="Robotics, music, design"></label>
+<label>Topics to skip <input id="exclude" maxlength="150" placeholder="Separate topics with commas"></label>
+<label>Attendance <select id="format"><option value="any">Any format</option><option value="inperson">In person or hybrid</option><option value="online">Online or hybrid</option></select></label>
+<label>Time zone <input id="zone" maxlength="85" placeholder="America/Los_Angeles" required></label>
+<fieldset class="wide"><legend>Available days <span>(leave blank for any day)</span></legend><div id="weekdays"></div></fieldset>
+<label>Earliest start <input id="earliest" type="time"></label><label>Latest finish <input id="latest" type="time"></label>
+</div><button id="save-profile" class="primary">Save preferences</button></form></details>
+<div class="split">
+<div class="discover">
+<section class="section" aria-labelledby="discover-title"><h2 id="discover-title">Discover events</h2>
+<form id="search-form"><div class="search-row"><label>Source <select id="source"><option value="sample">Classroom sample</option><option value="mit">MIT Events Calendar</option><option value="stanford">Stanford Events</option></select></label>
+<label>Topic <input type="search" id="query" maxlength="100" placeholder="Try robotics or music"></label><button class="primary" id="search">Search events</button></div></form>
+<p id="source-note" class="note"></p><h3 class="list-heading" id="catalog-heading">Eligible events</h3><div id="catalog" class="list"></div></section>
+</div>
+<aside class="sidebar">
+<section class="section recommend"><h2>Your recommendation</h2><div id="offer"></div>
+<div class="commands"><button id="recommend" class="primary">Suggest an event</button><button id="round" class="subtle" type="button">Start a fresh round</button></div>
+<p id="feedback-count" class="small"></p></section>
+<section class="section" aria-labelledby="agenda-title"><div class="agenda-heading"><h2 id="agenda-title">My calendar</h2><button id="export" class="subtle" type="button">Export .ics</button></div><div id="agenda"></div></section>
+</aside></div>
+<section id="student-feature"></section>
+<details class="section history"><summary>Your recommendation history</summary><div id="history"></div></details>
+</main></div>
+</body></html>

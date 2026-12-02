@@ -1,0 +1,12 @@
+{
+  "as_of": "2027-01-11T09:00:00+00:00",
+  "events": [
+    {"id":"open-bench","title":"Robotics Open Bench","start":"2027-01-12T17:00:00+00:00","end":"2027-01-12T18:00:00+00:00","topics":["robotics","engineering"],"format":"inperson","location":"Learning Lab"},
+    {"id":"sensor","title":"Build a Sensor","start":"2027-01-12T17:30:00+00:00","end":"2027-01-12T18:30:00+00:00","topics":["electronics","robotics"],"format":"inperson","location":"Maker Room"},
+    {"id":"art","title":"Art After Hours","start":"2027-01-13T18:00:00+00:00","end":"2027-01-13T19:00:00+00:00","topics":["art","design"],"format":"inperson","location":"Art Studio"},
+    {"id":"constellation","title":"Code a Constellation","start":"2027-01-14T17:00:00+00:00","end":"2027-01-14T18:00:00+00:00","topics":["coding","space"],"format":"online","location":"Online"},
+    {"id":"sound","title":"Electronic Sound Lab","start":"2027-01-14T17:30:00+00:00","end":"2027-01-14T18:30:00+00:00","topics":["electronics","music"],"format":"online","location":"Online"},
+    {"id":"robotics-film","title":"Robot Film Club","start":"2027-01-15T18:00:00+00:00","end":"2027-01-15T19:30:00+00:00","topics":["robotics","film"],"format":"hybrid","location":"Screening Room or online"},
+    {"id":"past","title":"Earlier Electronics Meetup","start":"2027-01-10T15:00:00+00:00","end":"2027-01-10T16:00:00+00:00","topics":["electronics"],"format":"online","location":"Online"}
+  ]
+}
