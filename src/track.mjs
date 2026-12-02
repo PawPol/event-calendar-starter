@@ -161,7 +161,7 @@ export function view(state) {
 }
 
 export function studentCandidates(state) {
-  return candidates(state).slice(0,8).map(({id,event,features,prior}) => ({
+  return candidates(state).map(({id,event,features,prior}) => ({
     id, label:event.title, features, prior, online:['online','hybrid'].includes(event.format),
     durationMinutes:event.end && !event.allDay ? (Date.parse(event.end) - Date.parse(event.start)) / 60000 : null,
   }));

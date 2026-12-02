@@ -18,11 +18,15 @@ function currentProject(state, id) {
   return state.student?.cards?.[id] ?? freshProject();
 }
 
+export function shortlist(module, candidates) {
+  return module.eligibleOptions(candidates).slice(0, 8);
+}
+
 export function studentView(state) {
   const candidates = studentCandidates(state);
   const cards = registry.map(({id, module}) => {
     const project = currentProject(state, id);
-    const options = module.eligibleOptions(candidates).map(({id, label}) => ({id, label}));
+    const options = shortlist(module, candidates).map(({id, label}) => ({id, label}));
     const offer = project.offer;
     return {
       id, title: module.title, question: module.question, options,
@@ -43,7 +47,7 @@ export function applyStudent(state, action, input = {}) {
   const entry = registry.find(item => item.id === featureId);
   if (!entry) throw new Error('Pick a workshop feature from this app.');
   const project = currentProject(state, featureId);
-  const options = entry.module.eligibleOptions(studentCandidates(state));
+  const options = shortlist(entry.module, studentCandidates(state));
   let activity;
   switch (action) {
     case 'student.save': {

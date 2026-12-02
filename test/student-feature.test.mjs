@@ -20,6 +20,22 @@ test('the three workshop features draw their shortlists from real eligible optio
   assert.equal(state.student, undefined, 'Reading an account must not create a student record.');
 });
 
+test('workshop filters find online and short events beyond the first eight', () => {
+  const state = initialState();
+  const event = state.catalog.events[0];
+  state.catalog.events = Array.from({length: 8}, (_, index) => ({
+    ...event, id: 'long-' + index, end: '2027-01-12T19:00:00+00:00',
+  }));
+  state.catalog.events.push({...event, id: 'short-online', format:'online'});
+
+  assert.equal(card(state, 'first-choice').options.length, 8);
+  for (const feature of ['online-plan', 'short-visit']) {
+    assert.deepEqual(card(state, feature).options.map(option => option.id), ['short-online']);
+    applyStudent(state, 'student.suggest', {feature});
+    assert.equal(card(state, feature).offer.id, 'short-online');
+  }
+});
+
 test('a workshop suggestion is issued only for the requested feature and account', () => {
   const a = initialState();
   const b = initialState();

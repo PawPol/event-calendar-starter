@@ -1,7 +1,7 @@
 // Run after building your feature. A fresh starter should report an open checkpoint.
 import assert from 'node:assert/strict';
 import {initialState, studentCandidates} from '../src/track.mjs';
-import {applyStudent, studentView} from '../src/student-feature.mjs';
+import {applyStudent, shortlist, studentView} from '../src/student-feature.mjs';
 
 const original = {
   "first-choice": [
@@ -63,7 +63,7 @@ function checkWednesday() {
   act(positive, 'rate', {decisionId: shown.decisionId, reward: 1});
   assert.equal(card(positive).count, 1, 'Retrying one rating should count once.');
   function learnedFor(state) {
-    const eligible = owner.eligibleOptions(studentCandidates(state));
+    const eligible = shortlist(owner, studentCandidates(state));
     const scores = owner.scoreChoices(eligible, state.student.cards[feature]);
     return scores.find(option => option.id === shown.id).learned;
   }
