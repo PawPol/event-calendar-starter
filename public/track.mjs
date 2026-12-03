@@ -38,7 +38,7 @@ function row(e) {
   stamp.setAttribute('aria-hidden','true');
   stamp.append(element('span',format(e,{month:'short'})),element('strong',format(e,{day:'numeric'})));
   const body = element('div',null,'event-body');
-  body.append(element('h4',e.title), element('p',details(e),'meta'));
+  body.append(element('h3',e.title), element('p',details(e),'meta'));
   if (e.topics.length) body.append(element('p',e.topics.slice(0,4).join(' · '),'small'));
   const link = eventLink(e);
   if (link) body.append(link);

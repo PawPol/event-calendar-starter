@@ -101,23 +101,25 @@ export function boot({ render }) {
       <div class="class-bar">
         <p id="class-session" tabindex="-1"></p>
         <div class="class-actions">
-          <button type="button" id="class-copy-room" hidden>Copy room code</button>
           <button type="button" id="class-logout">Sign out</button>
         </div>
       </div>
-      <form id="class-room-pick" hidden aria-labelledby="class-room-pick-title">
-        <div>
-          <h3 id="class-room-pick-title">Shared room choice</h3>
-          <output id="class-room-current" aria-live="polite"></output>
-        </div>
-        <div class="class-room-controls">
-          <label for="class-room-choice">Room choice</label>
-          <select id="class-room-choice" required></select>
-          <button id="class-save-room-choice" type="submit">Save room choice</button>
-        </div>
-      </form>
       <details id="class-activity" hidden>
-        <summary>Room activity <span id="class-activity-count"></span></summary>
+        <summary>Room settings and activity <span id="class-activity-count"></span></summary>
+        <div class="class-room-share">
+          <button type="button" id="class-copy-room" hidden>Copy room code</button>
+        </div>
+        <form id="class-room-pick" hidden aria-labelledby="class-room-pick-title">
+          <div>
+            <h3 id="class-room-pick-title">Shared room choice</h3>
+            <output id="class-room-current" aria-live="polite"></output>
+          </div>
+          <div class="class-room-controls">
+            <label for="class-room-choice">Room choice</label>
+            <select id="class-room-choice" required></select>
+            <button id="class-save-room-choice" type="submit">Save room choice</button>
+          </div>
+        </form>
         <p>Shared actions from the latest 60 entries, newest first. Updates automatically.</p>
         <ol id="class-activity-list"></ol>
       </details>

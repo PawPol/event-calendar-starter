@@ -5,18 +5,20 @@ if (root) mountWorkshop(root);
 
 function mountWorkshop(root) {
   root.innerHTML = `
-    <details class="panel student-build">
+    <details class="section student-build">
       <summary><strong>Student workshop</strong> · My event projects</summary>
-      <p>Choose the feature you own. Each card starts with a suggestion. Build its save action on Tuesday and connect ratings on Wednesday.</p>
+      <p class="note">Choose the feature you own. Each card starts with a suggestion. Build its save action on Tuesday and connect ratings on Wednesday.</p>
       <label for="student-project">My feature</label>
       <select id="student-project"></select>
       <h3 id="student-title"></h3>
       <label for="student-choice" id="student-question"></label>
       <select id="student-choice"></select>
-      <button type="button" id="student-save">Save my choice</button>
-      <button type="button" id="student-suggest">Suggest for me</button>
-      <p id="student-result"></p>
-      <div id="student-votes" hidden>
+      <div class="commands">
+        <button type="button" id="student-save">Save my choice</button>
+        <button type="button" id="student-suggest" class="primary">Suggest for me</button>
+      </div>
+      <p id="student-result" class="note"></p>
+      <div class="commands" id="student-votes" hidden>
         <button type="button" id="student-up">Good fit</button>
         <button type="button" id="student-down">Poor fit</button>
       </div>
