@@ -6,9 +6,10 @@ import {rank} from '../bandit.mjs';
 export const title = 'My short visit';
 export const question = 'Which event lasting 75 minutes or less should I try?';
 
-// Tuesday: the shared room activity shows these messages with your alias and the time.
-// Keep every message generic: never name the option a user picked.
-// You can add one more, such as suggest: or clear:, and test it.
+// Tuesday: the activity log under Room settings and activity shows these messages
+// with your alias and the time. Keep every message generic: never name the option a user picked.
+// You can add one more, such as suggest: (Suggest for me) or clear: (saving No starting preference),
+// and test it.
 export const activity = {
   save: 'Saved a starting choice on a workshop event card.',
   rate: 'Rated a suggestion on a workshop event card.',
