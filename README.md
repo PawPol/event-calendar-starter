@@ -35,13 +35,15 @@ The current starter reports **26 passing tests and 0 failures**. Open the addres
 2. Enter an interest such as `robotics`, save your preferences, and click **Suggest an event**. Open the explanation, rate the offer, then start a fresh round. Adding an event to your agenda and rating it are separate actions.
 3. Try a different weekday or attendance requirement. Use MIT or Stanford for real listings. A status message identifies the classroom sample when a live service is unavailable. **Export .ics** downloads your saved agenda.
 
-## Tuesday on two laptops
+## Tuesday: test a shared room
 
-Partner A imports the public team repository into Vercel while teammates watch. Use the repository root and the **Other** framework preset. Leave Deployment Protection off for these classroom previews. In **Storage**, connect one Neon Postgres database for your team. Set `DATABASE_URL` as a server-side secret for **Production**, then redeploy. Use the live Production URL for the shared room test. PR previews can run the tab-only demo. Keep credentials out of the public repo, browser code, screenshots and Build Log. Use fictional aliases and data, and open the same live URL on both laptops.
+Your instructor hosts the team's live link (Vercel with a Neon database), so there is nothing to set up. To host it yourself, import the repository into Vercel with the **Other** framework preset, connect one Neon Postgres database, set `DATABASE_URL` as a server-side secret for **Production**, then redeploy. Keep credentials out of the public repo, browser code, screenshots and Build Log, and use fictional aliases and data.
 
-1. Partner A selects **Create account**, uses a fictional alias and classroom-only password, and leaves the room-code box empty to create a room. Share the generated code privately with teammates.
-2. Partner B creates **their own** account on the same deployment using the same room code. Both open the shared room panel. The group can choose Arts, Science or Community.
-3. A changes the room choice and clicks **Save room choice**. B watches the current value update without refreshing, then checks the separate room activity list for the alias, action and time. Reverse roles and record three changes. Refresh and confirm the latest value still appears.
+Open the live link twice: on two laptops, or on one laptop in a normal window and a private (incognito) window. Each window signs in separately. Working solo? Do both sides yourself, or ask your reviewer or instructor to join.
+
+1. In the first window, select **Create account**, use a fictional alias and classroom-only password, and leave the room-code box empty to create a room. Copy the generated code; share it only with your partner or reviewer.
+2. In the second window, create **a separate** account on the same link using the same room code. Both open the shared room panel. The group can choose Arts, Science or Community.
+3. In the first window, change the room choice and click **Save room choice**. The second window shows the new value without refreshing; check the separate room activity list for the alias, action and time. Reverse roles and record three changes. Refresh and confirm the latest value still appears.
 4. Save an individual preference and sign in as a different learner. Individual inputs stay private. Room members can see the shared choice and general activity descriptions.
 
 **Private demo** uses this browser tab and works for Day 1. On Day 2, use separate accounts in the same room on the Neon-backed deployment for the shared activity test. Each local server has its own SQLite file.
