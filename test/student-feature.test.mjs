@@ -1,45 +1,52 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {initialState, studentCandidates} from '../src/track.mjs';
-import {activityMessage, applyStudent, studentView} from '../src/student-feature.mjs';
+import {activityMessage, applyStudent, shortlist, studentView} from '../src/student-feature.mjs';
 import * as firstChoice from '../src/features/first-choice.mjs';
+import * as onlinePlan from '../src/features/online-plan.mjs';
+import * as shortVisit from '../src/features/short-visit.mjs';
+import {withPracticeEvents} from '../exercises/practice-events.mjs';
 
 const keys = ['first-choice', 'online-plan', 'short-visit'];
+const modules = [firstChoice, onlinePlan, shortVisit];
+const practiceState = () => withPracticeEvents(initialState());
 const card = (state, id) => studentView(state).cards.find(card => card.id === id);
 
-test('the three workshop features draw their shortlists from real eligible options', () => {
-  const state = initialState();
+test('each workshop feature draws its shortlist from real eligible options', () => {
+  // Students change eligibleOptions in their own card, so check the wiring, not one filter.
+  const state = practiceState();
   const all = studentCandidates(state);
   const cards = studentView(state).cards;
   assert.deepEqual(cards.map(card => card.id), keys);
-  assert.deepEqual(cards[0].options.map(option => option.id), all.map(option => option.id));
-  for (const card of cards.slice(1)) {
-    assert.ok(card.options.length >= 2 && card.options.length < all.length);
+  cards.forEach((card, index) => {
+    assert.ok(card.options.length >= 1, card.id + ' needs at least one eligible choice.');
+    assert.deepEqual(card.options.map(option => option.id), shortlist(modules[index], all).map(option => option.id));
     assert.ok(card.options.every(option => all.some(candidate => candidate.id === option.id)));
-  }
-  assert.notDeepEqual(cards[1].options, cards[2].options);
+  });
   assert.equal(state.student, undefined, 'Reading an account must not create a student record.');
 });
 
-test('workshop filters find online and short events beyond the first eight', () => {
+test('workshop filters find matching events beyond the first eight', () => {
   const state = initialState();
   const event = state.catalog.events[0];
   state.catalog.events = Array.from({length: 8}, (_, index) => ({
     ...event, id: 'long-' + index, end: '2027-01-12T19:00:00+00:00',
   }));
   state.catalog.events.push({...event, id: 'short-online', format:'online'});
+  const all = studentCandidates(state);
 
-  assert.equal(card(state, 'first-choice').options.length, 8);
-  for (const feature of ['online-plan', 'short-visit']) {
-    assert.deepEqual(card(state, feature).options.map(option => option.id), ['short-online']);
-    applyStudent(state, 'student.suggest', {feature});
-    assert.equal(card(state, feature).offer.id, 'short-online');
+  assert.equal(shortlist({eligibleOptions: options => options}, all).length, 8);
+  for (const eligibleOptions of [
+    options => options.filter(option => option.online),
+    options => options.filter(option => option.durationMinutes <= 75),
+  ]) {
+    assert.deepEqual(shortlist({eligibleOptions}, all).map(option => option.id), ['short-online']);
   }
 });
 
 test('a workshop suggestion is issued only for the requested feature and account', () => {
-  const a = initialState();
-  const b = initialState();
+  const a = practiceState();
+  const b = practiceState();
   applyStudent(a, 'student.suggest', {feature: keys[1]});
   const first = card(a, keys[1]).offer;
   assert.ok(first);
@@ -62,7 +69,7 @@ test('a workshop suggestion is issued only for the requested feature and account
 });
 
 test('invalid actions cannot manufacture a workshop rating or preference', () => {
-  const state = initialState();
+  const state = practiceState();
   assert.throws(() => applyStudent(state, 'student.save', {choice:'missing-option'}), /available/);
   assert.throws(() => applyStudent(state, 'student.suggest', {feature:'__proto__'}), /feature/);
   assert.throws(() => applyStudent(state, 'student.rate', {decisionId:'made-up',reward:1}), /displayed/);
