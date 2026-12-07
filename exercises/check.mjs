@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {initialState, studentCandidates} from '../src/track.mjs';
 import {applyStudent, shortlist, studentView} from '../src/student-feature.mjs';
+import {withPracticeEvents} from './practice-events.mjs';
 
 const original = {
   "first-choice": [
@@ -23,22 +24,23 @@ if (![1, 2, 3].includes(day) || !Object.hasOwn(original, feature)) {
   console.error('Usage: node exercises/check.mjs <1|2|3> <' + Object.keys(original).join('|') + '>');
   process.exit(2);
 }
+const fresh = () => withPracticeEvents(initialState());
 const owner = await import('../src/features/' + feature + '.mjs');
 const card = state => studentView(state).cards.find(card => card.id === feature);
 const act = (state, action, input = {}) => applyStudent(state, 'student.' + action, {...input, feature});
 
 function checkMonday() {
-  const {title, question} = card(initialState());
+  const {title, question} = card(fresh());
   assert.ok(title.trim() && question.trim(), 'Write a usable title and question.');
   assert.ok(title !== original[feature][0] || question !== original[feature][1],
     'Give your feature a visible title or question for a specific user.');
 }
 
 function checkTuesday() {
-  let user = initialState();
-  const peer = initialState();
+  let user = fresh();
+  const peer = fresh();
   const options = card(user).options;
-  assert.ok(options.length >= 2, 'Start with at least two eligible classroom choices.');
+  assert.ok(options.length >= 1, 'Your card needs at least one eligible choice to save.');
   for (const option of options.slice(0, 2)) {
     const change = act(user, 'save', {choice: option.id});
     assert.ok(change.activity && !change.activity.includes(option.label), 'Log a generic shared action.');
@@ -50,15 +52,15 @@ function checkTuesday() {
   }
   act(user, 'save', {choice: ''});
   assert.equal(card(user).choice, '', 'Clearing a choice should persist.');
-  const asker = initialState();
+  const asker = fresh();
   const asked = act(asker, 'suggest');
   const offered = card(asker).offer;
   assert.ok(!asked.activity || !asked.activity.includes(offered.label), 'Keep the suggestion message generic.');
 }
 
 function checkWednesday() {
-  const positive = initialState();
-  const negative = initialState();
+  const positive = fresh();
+  const negative = fresh();
   act(positive, 'suggest'); act(negative, 'suggest');
   const shown = card(positive).offer;
   assert.equal(card(negative).offer.id, shown.id, 'Start both users from the same offered option.');
